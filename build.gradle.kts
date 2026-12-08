@@ -58,7 +58,7 @@ tasks {
     }
 
     runServer {
-        minecraftVersion("26.4-rc-2")
+        minecraftVersion("26.4")
         jvmArgs("-Dcom.mojang.eula.agree=true")
     }
 }
