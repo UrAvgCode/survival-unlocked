@@ -12,12 +12,13 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.hanging.HangingBreakByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 @ConfigModule(path = "silk-touch-paintings")
 public final class SilkTouchPaintingsModule extends PluginModule {
 
-    public SilkTouchPaintingsModule(@NotNull JavaPlugin plugin) {
+    public SilkTouchPaintingsModule(JavaPlugin plugin) {
         super(plugin);
     }
 

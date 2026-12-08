@@ -11,12 +11,13 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 @ConfigModule(path = "invisible-item-frames")
 public final class InvisibleItemFramesModule extends PluginModule {
 
-    public InvisibleItemFramesModule(@NotNull JavaPlugin plugin) {
+    public InvisibleItemFramesModule(JavaPlugin plugin) {
         super(plugin);
     }
 

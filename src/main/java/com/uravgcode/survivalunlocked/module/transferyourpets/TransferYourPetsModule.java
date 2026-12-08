@@ -17,14 +17,15 @@ import org.bukkit.entity.Tameable;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
 import java.util.List;
 
+@NullMarked
 @ConfigModule(path = "transfer-your-pets")
 public final class TransferYourPetsModule extends PluginModule {
 
-    public TransferYourPetsModule(@NotNull JavaPlugin plugin) {
+    public TransferYourPetsModule(JavaPlugin plugin) {
         super(plugin);
     }
 

@@ -11,8 +11,9 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 @ConfigModule(path = "call-your-pets")
 public final class CallYourPetsModule extends PluginModule {
 
@@ -25,7 +26,7 @@ public final class CallYourPetsModule extends PluginModule {
     @ConfigValue(path = "follow-time")
     private long followTime = 100L;
 
-    public CallYourPetsModule(@NotNull JavaPlugin plugin) {
+    public CallYourPetsModule(JavaPlugin plugin) {
         super(plugin);
     }
 

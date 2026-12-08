@@ -18,11 +18,12 @@ import org.bukkit.event.block.BlockIgniteEvent;
 import org.bukkit.event.world.PortalCreateEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.BoundingBox;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
+@NullMarked
 @ConfigModule(path = "custom-shaped-portals")
 public final class CustomShapedPortalsModule extends PluginModule {
 
@@ -40,7 +41,7 @@ public final class CustomShapedPortalsModule extends PluginModule {
         Material.CRYING_OBSIDIAN
     );
 
-    public CustomShapedPortalsModule(@NotNull JavaPlugin plugin) {
+    public CustomShapedPortalsModule(JavaPlugin plugin) {
         super(plugin);
     }
 
@@ -64,7 +65,7 @@ public final class CustomShapedPortalsModule extends PluginModule {
         }
     }
 
-    private @NotNull Optional<Set<Block>> getPortalBlocks(@NotNull Block fireBlock, @NotNull Axis axis) {
+    private Optional<Set<Block>> getPortalBlocks(Block fireBlock, Axis axis) {
         final var visited = new HashSet<>(Collections.singletonList(fireBlock));
         final var queue = new ArrayDeque<>(Collections.singletonList(fireBlock));
 
@@ -104,7 +105,7 @@ public final class CustomShapedPortalsModule extends PluginModule {
     }
 
     @SuppressWarnings("UnstableApiUsage")
-    private void buildPortal(@NotNull Set<Block> blocks, @NotNull Axis axis, @NotNull World world, @Nullable Entity entity, @NotNull Location location) {
+    private void buildPortal(Set<Block> blocks, Axis axis, World world, @Nullable Entity entity, Location location) {
         final var server = plugin.getServer();
         server.getRegionScheduler().execute(plugin, location, () -> {
             final var portalData = (Orientable) Material.NETHER_PORTAL.createBlockData();

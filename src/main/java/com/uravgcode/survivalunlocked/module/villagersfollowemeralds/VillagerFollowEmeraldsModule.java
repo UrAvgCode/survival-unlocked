@@ -11,15 +11,16 @@ import net.minecraft.world.item.crafting.Ingredient;
 import org.bukkit.craftbukkit.entity.CraftVillager;
 import org.bukkit.event.EventHandler;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 @ConfigModule(path = "villagers-follow-emeralds")
 public final class VillagerFollowEmeraldsModule extends PluginModule {
 
     @ConfigValue(path = "follow-speed")
     private double followSpeed = 0.6;
 
-    public VillagerFollowEmeraldsModule(@NotNull JavaPlugin plugin) {
+    public VillagerFollowEmeraldsModule(JavaPlugin plugin) {
         super(plugin);
     }
 

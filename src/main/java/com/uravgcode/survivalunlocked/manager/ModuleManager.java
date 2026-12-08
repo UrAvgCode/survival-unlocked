@@ -3,17 +3,18 @@ package com.uravgcode.survivalunlocked.manager;
 import com.google.common.reflect.ClassPath;
 import com.uravgcode.survivalunlocked.module.PluginModule;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
 import java.io.IOException;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.List;
 
+@NullMarked
 public final class ModuleManager {
-    private final List<@NotNull PluginModule> modules;
+    private final List<PluginModule> modules;
 
-    public ModuleManager(@NotNull JavaPlugin plugin) {
+    public ModuleManager(JavaPlugin plugin) {
         final var logger = plugin.getComponentLogger();
 
         modules = new ArrayList<>();
@@ -34,7 +35,7 @@ public final class ModuleManager {
         modules.forEach(PluginModule::reload);
     }
 
-    public static List<@NotNull Class<? extends PluginModule>> discoverModules() {
+    public static List<Class<? extends PluginModule>> discoverModules() {
         try {
             final var moduleClasses = new ArrayList<Class<? extends PluginModule>>();
             final var classLoader = ModuleManager.class.getClassLoader();

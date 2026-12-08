@@ -3,7 +3,7 @@ package com.uravgcode.survivalunlocked.update;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -11,10 +11,11 @@ import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.util.Objects;
 
+@NullMarked
 public final class ConfigUpdater {
     private final JavaPlugin plugin;
 
-    public ConfigUpdater(@NotNull JavaPlugin plugin) {
+    public ConfigUpdater(JavaPlugin plugin) {
         this.plugin = plugin;
     }
 
@@ -28,7 +29,7 @@ public final class ConfigUpdater {
         }
     }
 
-    private void updateResource(@NotNull String filename) {
+    private void updateResource(String filename) {
         final var logger = plugin.getComponentLogger();
         final var dataPath = plugin.getDataPath();
         final var configPath = dataPath.resolve(filename);

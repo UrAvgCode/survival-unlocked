@@ -18,13 +18,14 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 @ConfigModule(path = "scorch-vines")
 public final class ScorchVinesModule extends PluginModule {
     private final NamespacedKey scorchedKey;
 
-    public ScorchVinesModule(@NotNull JavaPlugin plugin) {
+    public ScorchVinesModule(JavaPlugin plugin) {
         super(plugin);
         this.scorchedKey = new NamespacedKey(plugin, "scorched");
     }

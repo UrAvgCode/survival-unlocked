@@ -8,7 +8,9 @@ import com.uravgcode.survivalunlocked.exception.RequiresPlayerException;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import org.bukkit.entity.Player;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 public final class CoordinateHudCommand {
 
     public LiteralCommandNode<CommandSourceStack> build() {

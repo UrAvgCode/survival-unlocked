@@ -10,12 +10,13 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 @ConfigModule(path = "throwable-fireballs")
 public final class ThrowableFireballsModule extends PluginModule {
 
-    public ThrowableFireballsModule(@NotNull JavaPlugin plugin) {
+    public ThrowableFireballsModule(JavaPlugin plugin) {
         super(plugin);
     }
 

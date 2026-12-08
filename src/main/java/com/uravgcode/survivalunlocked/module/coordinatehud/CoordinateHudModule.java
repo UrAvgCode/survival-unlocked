@@ -16,18 +16,19 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@NullMarked
 @ConfigModule(path = "coordinate-hud")
 public final class CoordinateHudModule extends PluginModule {
     private final List<Player> players;
     private final NamespacedKey hudKey;
     private final MiniMessage miniMessage;
-    private ScheduledTask task = null;
+    private @Nullable ScheduledTask task = null;
 
     @ConfigValue(path = "format")
     private String format = "<x>,<y>,<z>  <yellow><direction>";
@@ -35,7 +36,7 @@ public final class CoordinateHudModule extends PluginModule {
     @ConfigValue(path = "refresh-interval")
     private long refreshInterval = 2L;
 
-    public CoordinateHudModule(@NotNull JavaPlugin plugin) {
+    public CoordinateHudModule(JavaPlugin plugin) {
         super(plugin);
         this.players = new ArrayList<>();
         this.hudKey = new NamespacedKey(plugin, "coordinate_hud");
@@ -95,7 +96,7 @@ public final class CoordinateHudModule extends PluginModule {
         }
     }
 
-    private @NotNull TagResolver positionPlaceholders() {
+    private TagResolver positionPlaceholders() {
         return TagResolver.builder()
             .tag("x", (_, context) -> {
                 final var player = context.targetAsType(Player.class);

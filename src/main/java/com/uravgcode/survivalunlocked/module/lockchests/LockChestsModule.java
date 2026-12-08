@@ -19,19 +19,20 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapelessRecipe;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 
+@NullMarked
 @ConfigModule(path = "lock-chests")
 public final class LockChestsModule extends PluginModule {
     private final NamespacedKey lockKey;
     private final NamespacedKey recipeKey;
     private final ShapelessRecipe keyRecipe;
 
-    public LockChestsModule(@NotNull JavaPlugin plugin) {
+    public LockChestsModule(JavaPlugin plugin) {
         super(plugin);
         this.lockKey = new NamespacedKey(plugin, "lock");
         this.recipeKey = new NamespacedKey(plugin, "trial_key_recipe");

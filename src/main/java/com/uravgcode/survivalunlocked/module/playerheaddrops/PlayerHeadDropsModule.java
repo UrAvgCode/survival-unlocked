@@ -10,12 +10,13 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 @ConfigModule(path = "player-head-drops")
 public final class PlayerHeadDropsModule extends PluginModule {
 
-    public PlayerHeadDropsModule(@NotNull JavaPlugin plugin) {
+    public PlayerHeadDropsModule(JavaPlugin plugin) {
         super(plugin);
     }
 

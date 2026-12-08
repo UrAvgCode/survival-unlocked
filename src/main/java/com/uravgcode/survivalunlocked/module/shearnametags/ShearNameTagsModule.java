@@ -11,12 +11,13 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 @ConfigModule(path = "shear-name-tags")
 public final class ShearNameTagsModule extends PluginModule {
 
-    public ShearNameTagsModule(@NotNull JavaPlugin plugin) {
+    public ShearNameTagsModule(JavaPlugin plugin) {
         super(plugin);
     }
 

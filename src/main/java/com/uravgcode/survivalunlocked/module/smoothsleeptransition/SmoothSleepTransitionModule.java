@@ -7,15 +7,16 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.world.TimeSkipEvent;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 @ConfigModule(path = "smooth-sleep-transition")
 public final class SmoothSleepTransitionModule extends PluginModule {
 
     @ConfigValue(path = "time-rate")
     private long timeRate = 120;
 
-    public SmoothSleepTransitionModule(@NotNull JavaPlugin plugin) {
+    public SmoothSleepTransitionModule(JavaPlugin plugin) {
         super(plugin);
     }
 

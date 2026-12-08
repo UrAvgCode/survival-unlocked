@@ -12,15 +12,16 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.weather.LightningStrikeEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 
+@NullMarked
 @ConfigModule(path = "zombie-horse")
 public final class ZombieHorseModule extends PluginModule {
 
-    public ZombieHorseModule(@NotNull JavaPlugin plugin) {
+    public ZombieHorseModule(JavaPlugin plugin) {
         super(plugin);
     }
 
@@ -52,7 +53,7 @@ public final class ZombieHorseModule extends PluginModule {
         event.setCancelled(true);
     }
 
-    private double spawnChance(@NotNull Location location) {
+    private double spawnChance(Location location) {
         final var world = location.getWorld();
         final var difficulty = world.getDifficulty();
         if (difficulty == Difficulty.PEACEFUL) return 0.0;

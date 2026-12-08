@@ -8,12 +8,13 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 @ConfigModule(path = "better-tridents")
 public final class BetterTridentsModule extends PluginModule {
 
-    public BetterTridentsModule(@NotNull JavaPlugin plugin) {
+    public BetterTridentsModule(JavaPlugin plugin) {
         super(plugin);
     }
 

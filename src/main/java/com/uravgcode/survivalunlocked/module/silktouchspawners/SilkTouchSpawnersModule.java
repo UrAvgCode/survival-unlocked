@@ -13,12 +13,13 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 @ConfigModule(path = "silk-touch-spawners")
 public final class SilkTouchSpawnersModule extends PluginModule {
 
-    public SilkTouchSpawnersModule(@NotNull JavaPlugin plugin) {
+    public SilkTouchSpawnersModule(JavaPlugin plugin) {
         super(plugin);
     }
 

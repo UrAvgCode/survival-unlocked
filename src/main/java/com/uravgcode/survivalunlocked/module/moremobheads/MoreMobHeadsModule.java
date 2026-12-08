@@ -18,23 +18,26 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 
+@NullMarked
 @ConfigModule(path = "more-mob-heads")
 public final class MoreMobHeadsModule extends PluginModule {
 
+    @NullMarked
     private record HeadKey(
-        @NotNull EntityType type,
+        EntityType type,
         @Nullable String variant
     ) {
     }
 
+    @NullMarked
     private record HeadData(
         @Nullable String texture,
         @Nullable String display,
@@ -44,9 +47,9 @@ public final class MoreMobHeadsModule extends PluginModule {
     ) {
     }
 
-    private final Map<@NotNull HeadKey, @NotNull HeadData> heads = new HashMap<>();
+    private final Map<HeadKey, HeadData> heads = new HashMap<>();
 
-    public MoreMobHeadsModule(@NotNull JavaPlugin plugin) {
+    public MoreMobHeadsModule(JavaPlugin plugin) {
         super(plugin);
     }
 
@@ -101,7 +104,7 @@ public final class MoreMobHeadsModule extends PluginModule {
         event.getDrops().add(head);
     }
 
-    private static @NotNull ItemStack createHead(@Nullable String texture, @Nullable String display, @Nullable String sound) {
+    private static ItemStack createHead(@Nullable String texture, @Nullable String display, @Nullable String sound) {
         final var head = ItemStack.of(Material.PLAYER_HEAD);
         if (display != null) head.setData(DataComponentTypes.CUSTOM_NAME, Component.text(display).decoration(TextDecoration.ITALIC, false));
         if (sound != null) head.setData(DataComponentTypes.NOTE_BLOCK_SOUND, NamespacedKey.minecraft(sound));
@@ -111,7 +114,7 @@ public final class MoreMobHeadsModule extends PluginModule {
         return head;
     }
 
-    private static @NotNull HeadData createHeadData(@NotNull ConfigurationSection section) {
+    private static HeadData createHeadData(ConfigurationSection section) {
         return new HeadData(
             section.getString("texture"),
             section.getString("display"),
@@ -121,7 +124,7 @@ public final class MoreMobHeadsModule extends PluginModule {
         );
     }
 
-    private static @Nullable String getVariant(@NotNull LivingEntity entity) {
+    private static @Nullable String getVariant(LivingEntity entity) {
         return switch (entity) {
             case Axolotl axolotl -> axolotl.getVariant().name().toLowerCase();
             case Bee bee -> bee.getAnger() > 0

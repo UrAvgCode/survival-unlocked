@@ -11,15 +11,16 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
+@NullMarked
 @ConfigModule(path = "silence-mobs")
 public final class SilenceMobsModule extends PluginModule {
 
-    public SilenceMobsModule(@NotNull JavaPlugin plugin) {
+    public SilenceMobsModule(JavaPlugin plugin) {
         super(plugin);
     }
 
@@ -45,7 +46,7 @@ public final class SilenceMobsModule extends PluginModule {
         }
     }
 
-    private @NotNull String getMobName(@NotNull Mob entity) {
+    private String getMobName(Mob entity) {
         return Arrays.stream(entity.getType().name().toLowerCase().split("_"))
             .map(part -> Character.toUpperCase(part.charAt(0)) + part.substring(1))
             .collect(Collectors.joining(" "));

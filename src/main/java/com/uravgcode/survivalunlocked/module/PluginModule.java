@@ -7,14 +7,15 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 public abstract class PluginModule implements Listener {
     protected final String name;
     protected final JavaPlugin plugin;
     protected boolean enabled;
 
-    protected PluginModule(@NotNull JavaPlugin plugin) {
+    protected PluginModule(JavaPlugin plugin) {
         this.name = getClass().getAnnotation(ConfigModule.class).path();
         this.plugin = plugin;
         this.enabled = false;
