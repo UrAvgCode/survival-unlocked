@@ -1,7 +1,11 @@
 package com.uravgcode.survivalunlocked.module.betterarmorstands;
 
+import org.bukkit.persistence.PersistentDataAdapterContext;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.EulerAngle;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 public enum ArmorStandPose {
     DEFAULT(
         eulerAngle(0, 0, 0),
@@ -108,6 +112,8 @@ public enum ArmorStandPose {
         eulerAngle(-119, -42, 0)
     );
 
+    public static final PersistentDataType<String, ArmorStandPose> DATA_TYPE = new DataType();
+
     public final EulerAngle body;
     public final EulerAngle head;
     public final EulerAngle leftArm;
@@ -133,5 +139,33 @@ public enum ArmorStandPose {
 
     private static EulerAngle eulerAngle(double x, double y, double z) {
         return new EulerAngle(Math.toRadians(x), Math.toRadians(y), Math.toRadians(z));
+    }
+
+    @NullMarked
+    private static final class DataType implements PersistentDataType<String, ArmorStandPose> {
+
+        @Override
+        public Class<String> getPrimitiveType() {
+            return String.class;
+        }
+
+        @Override
+        public Class<ArmorStandPose> getComplexType() {
+            return ArmorStandPose.class;
+        }
+
+        @Override
+        public String toPrimitive(ArmorStandPose complex, PersistentDataAdapterContext context) {
+            return complex.name();
+        }
+
+        @Override
+        public ArmorStandPose fromPrimitive(String primitive, PersistentDataAdapterContext context) {
+            try {
+                return ArmorStandPose.valueOf(primitive);
+            } catch (IllegalArgumentException _) {
+                return ArmorStandPose.DEFAULT;
+            }
+        }
     }
 }

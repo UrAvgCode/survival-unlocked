@@ -8,15 +8,15 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntitySpawnEvent;
 import org.bukkit.event.player.PlayerInteractAtEntityEvent;
-import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 @ConfigModule(path = "better-armor-stands")
 public final class BetterArmorStandsModule extends PluginModule {
     private final NamespacedKey poseKey;
 
-    public BetterArmorStandsModule(@NotNull JavaPlugin plugin) {
+    public BetterArmorStandsModule(JavaPlugin plugin) {
         super(plugin);
         this.poseKey = new NamespacedKey(plugin, "pose");
     }
@@ -33,7 +33,9 @@ public final class BetterArmorStandsModule extends PluginModule {
         if (!(event.getRightClicked() instanceof final ArmorStand armorStand)) return;
         if (!event.getPlayer().isSneaking()) return;
 
-        final var pose = getPose(armorStand);
+        final var dataContainer = armorStand.getPersistentDataContainer();
+        final var pose = dataContainer.getOrDefault(poseKey, ArmorStandPose.DATA_TYPE, ArmorStandPose.DEFAULT);
+
         final var poses = ArmorStandPose.values();
         final var nextIndex = (pose.ordinal() + 1) % poses.length;
         final var nextPose = poses[nextIndex];
@@ -42,13 +44,8 @@ public final class BetterArmorStandsModule extends PluginModule {
         event.setCancelled(true);
     }
 
-    private ArmorStandPose getPose(@NotNull ArmorStand armorStand) {
-        final var poseData = armorStand.getPersistentDataContainer().get(poseKey, PersistentDataType.STRING);
-        return poseData != null ? ArmorStandPose.valueOf(poseData) : ArmorStandPose.DEFAULT;
-    }
-
-    private void setPose(@NotNull ArmorStand armorStand, @NotNull ArmorStandPose pose) {
-        armorStand.getPersistentDataContainer().set(poseKey, PersistentDataType.STRING, pose.name());
+    private void setPose(ArmorStand armorStand, ArmorStandPose pose) {
+        armorStand.getPersistentDataContainer().set(poseKey, ArmorStandPose.DATA_TYPE, pose);
         armorStand.setBodyPose(pose.body);
         armorStand.setHeadPose(pose.head);
         armorStand.setLeftArmPose(pose.leftArm);
