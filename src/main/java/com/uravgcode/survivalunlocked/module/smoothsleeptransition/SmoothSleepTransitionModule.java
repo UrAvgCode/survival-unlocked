@@ -23,11 +23,18 @@ public final class SmoothSleepTransitionModule extends PluginModule {
     public void onTimeSkip(TimeSkipEvent event) {
         if (event.getSkipReason() != TimeSkipEvent.SkipReason.NIGHT_SKIP) return;
 
+        final var world = event.getWorld();
         final long skipAmount = event.getSkipAmount();
-        for (final var player : plugin.getServer().getOnlinePlayers()) {
+        for (final var player : world.getPlayers()) {
 
             final long[] remaining = {skipAmount};
             player.getScheduler().runAtFixedRate(plugin, task -> {
+                if (!player.getWorld().equals(world)) {
+                    player.resetPlayerTime();
+                    task.cancel();
+                    return;
+                }
+
                 remaining[0] = Math.max(0, remaining[0] - timeRate);
                 player.setPlayerTime(-remaining[0], true);
 
