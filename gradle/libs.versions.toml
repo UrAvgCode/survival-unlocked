@@ -1,6 +1,6 @@
 [versions]
-paper-api = "26.3.build.+"
-paperweight = "2.0.0-beta.23"
+paper-api = "26.4-rc-2.build.+"
+paperweight = "2.0.0-beta.24"
 resource-factory = "1.4.0"
 run-task = "3.1.0"
 
