@@ -3,20 +3,30 @@ package com.uravgcode.survivalunlocked;
 import com.uravgcode.survivalunlocked.manager.ModuleManager;
 import com.uravgcode.survivalunlocked.update.ConfigUpdater;
 import com.uravgcode.survivalunlocked.update.UpdateChecker;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.server.ServerLoadEvent;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Files;
 import java.util.Objects;
 
-public final class SurvivalUnlocked extends JavaPlugin {
-    private static SurvivalUnlocked instance = null;
+@NullMarked
+public final class SurvivalUnlocked extends JavaPlugin implements Listener {
+    private static @Nullable SurvivalUnlocked instance = null;
 
-    private ConfigUpdater configUpdater = null;
-    private ModuleManager moduleManager = null;
+    private final ConfigUpdater configUpdater;
+    private final ModuleManager moduleManager;
 
-    public static @NotNull SurvivalUnlocked instance() {
+    public static SurvivalUnlocked instance() {
         return Objects.requireNonNull(instance, "plugin not initialized");
+    }
+
+    public SurvivalUnlocked() {
+        configUpdater = new ConfigUpdater(this);
+        moduleManager = new ModuleManager(this);
     }
 
     @Override
@@ -26,10 +36,15 @@ public final class SurvivalUnlocked extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        new UpdateChecker(this).checkForUpdate();
-        configUpdater = new ConfigUpdater(this);
-        moduleManager = new ModuleManager(this);
+        getServer().getPluginManager().registerEvents(this, this);
         reload();
+    }
+
+    @EventHandler
+    public void onServerLoad(ServerLoadEvent event) {
+        if (event.getType() != ServerLoadEvent.LoadType.STARTUP) return;
+        if (!getConfig().getBoolean("updates.check", true)) return;
+        UpdateChecker.checkForUpdate(getComponentLogger());
     }
 
     public void reload() {

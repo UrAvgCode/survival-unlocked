@@ -6,6 +6,10 @@ config:
   # current plugin version, do not change this
   version: ${version}
 
+updates:
+  # check for new versions on server startup
+  check: true
+
 modules:
   # Armor stands have arms and can change poses when shift-clicked.
   better-armor-stands:

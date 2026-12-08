@@ -29,7 +29,7 @@ public final class SurvivalUnlockedCommand {
 
     private int version(CommandContext<CommandSourceStack> context) {
         final var sender = context.getSource().getSender();
-        new UpdateChecker(SurvivalUnlocked.instance()).sendVersionInfo(sender);
+        UpdateChecker.sendVersionInfo(sender);
         return Command.SINGLE_SUCCESS;
     }
 
